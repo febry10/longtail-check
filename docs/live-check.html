@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LongTail Check — Is this Solana token worth a closer look?</title>
+<style>
+  :root { --ink:#1c1917; --muted:#78716c; --line:#e7e5e4; --bg:#fafaf9; --card:#ffffff;
+    --green:#15803d; --green-bg:#f0fdf4; --amber:#b45309; --amber-bg:#fffbeb;
+    --red:#b91c1c; --red-bg:#fef2f2; --grey:#57534e; --grey-bg:#f5f5f4; --accent:#0f766e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+  .wrap { max-width:640px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.7rem; line-height:1.25; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin:16px 0; }
+  label { font-weight:650; display:block; margin-bottom:6px; }
+  input[type=text] { width:100%; padding:13px 14px; font-size:1rem; font-family:ui-monospace,Menlo,monospace; border:1.5px solid var(--line); border-radius:10px; }
+  input[type=text]:focus { outline:2px solid var(--accent); border-color:var(--accent); }
+  button.check { width:100%; margin-top:12px; padding:14px; font-size:1.05rem; font-weight:700; color:#fff; background:var(--accent); border:0; border-radius:10px; cursor:pointer; }
+  button.check:disabled { opacity:.55; cursor:wait; }
+  .examples { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; align-items:center; }
+  .examples span { color:var(--muted); font-size:.9rem; }
+  .examples button { padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:#fff; cursor:pointer; font-size:.92rem; }
+  .examples button:hover { border-color:var(--accent); }
+  .verdict { border-radius:16px; padding:22px; margin:16px 0; border:2px solid; }
+  .verdict.green { background:var(--green-bg); border-color:var(--green); }
+  .verdict.amber { background:var(--amber-bg); border-color:var(--amber); }
+  .verdict.red { background:var(--red-bg); border-color:var(--red); }
+  .verdict.unknown { background:var(--grey-bg); border-color:var(--grey); }
+  .verdict .dot { font-size:2rem; }
+  .verdict h2 { margin:2px 0 4px; font-size:1.5rem; }
+  .verdict.green h2 { color:var(--green); } .verdict.amber h2 { color:var(--amber); }
+  .verdict.red h2 { color:var(--red); } .verdict.unknown h2 { color:var(--grey); }
+  .verdict .token { font-weight:650; }
+  .verdict ul { margin:12px 0 0; padding-left:20px; }
+  .verdict li { margin:6px 0; }
+  table { width:100%; border-collapse:collapse; font-size:.98rem; }
+  td { padding:9px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  td:first-child { color:var(--muted); width:46%; padding-right:10px; }
+  td:last-child { font-weight:600; text-align:right; }
+  tr:last-child td { border-bottom:0; }
+  .flag { display:inline-block; padding:2px 9px; border-radius:999px; font-size:.8rem; font-weight:700; margin-right:6px; }
+  .flag.green { background:#dcfce7; color:var(--green); } .flag.amber { background:#fef3c7; color:var(--amber); }
+  .flag.red { background:#fee2e2; color:var(--red); }
+  .note { background:var(--grey-bg); border-radius:12px; padding:14px 16px; font-size:.92rem; color:var(--muted); }
+  .error { background:var(--red-bg); border:1.5px solid var(--red); color:var(--red); border-radius:12px; padding:14px 16px; }
+  .muted { color:var(--muted); font-size:.9rem; }
+  .attr { text-align:center; color:var(--muted); font-size:.9rem; margin-top:28px; }
+  .badge { display:inline-block; font-size:.8rem; font-weight:700; padding:3px 10px; border-radius:999px; background:#ccfbf1; color:#0f766e; margin-bottom:8px; }
+  .spin { display:inline-block; width:16px; height:16px; border:2px solid #fff; border-top-color:transparent; border-radius:50%; animation:sp 0.8s linear infinite; vertical-align:-3px; margin-right:6px; }
+  @keyframes sp { to { transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🔍 LongTail Check</h1>
+  <p class="sub">Paste a Solana token address. Get a plain-language answer — no jargon, no wallet, no sign-up. Built for people new to crypto.</p>
+
+  <div class="card">
+    <label for="addr">Solana token address (the long string, not the ticker)</label>
+    <input id="addr" type="text" placeholder="e.g. DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" autocomplete="off" spellcheck="false">
+    <button class="check" id="go">Check this token</button>
+    <div class="examples">
+      <span>Try one:</span>
+      <button data-addr="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+      <button data-addr="EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm">WIF</button>
+      <button data-addr="So11111111111111111111111111111111111111112">SOL</button>
+      <button id="sampleBtn" title="Show the check with labeled sample data, no network needed">Sample (no network)</button>
+    </div>
+  </div>
+
+  <div id="out"><div class="verdict green"><div class="dot">🟢</div><div class="token">Bonk (BONK)</div><h2>Safe to look closer</h2><p style="margin:0">Nothing here screams danger. It still pays to read more before putting any money in — this check only looks at market data.</p><ul><li>6.5% of the whole supply changed hands in the last 24 hours. People are actively buying and selling it.</li><li>The whole token is worth about $167.0M — a large token, which usually means many holders and steadier trading.</li><li>In the last 7 days the price stayed within a 15.2% band from low to high. Relatively calm for crypto.</li><li>The gap between buy and sell prices is small (up to 0.09%), so trading it does not cost much extra.</li><li>The numbers come from trades in the last day, so they are fresh.</li></ul></div><div class="card"><table><tbody><tr><td>Price</td><td>$0.0000019  (+2.86% in 24h)</td></tr><tr><td>Market cap — the whole token is worth</td><td>$167.0M</td></tr><tr><td>Traded in the last 24h</td><td>$10.9M</td></tr><tr><td>How much of it changed hands today</td><td>6.5% of the whole supply</td></tr><tr><td>7-day range</td><td>$0.0000017 – $0.0000019 (a 15.2% swing)</td></tr><tr><td>Gap between buy and sell prices</td><td>up to 0.09%</td></tr></tbody></table><h3 style="margin:18px 0 6px">Biggest trading venues</h3><table><tbody><tr><td>Binance</td><td>$4.2M traded</td></tr><tr><td>Coinbase Exchange</td><td>$2.1M traded</td></tr><tr><td>OKX</td><td>$1.8M traded</td></tr></tbody></table></div><div class="card"><h3 style="margin:0 0 10px">Why this verdict?</h3><div><span class="flag green">GREEN</span>Active trading: 6.5% of it changed hands in the last day.</div><div><span class="flag green">GREEN</span>Large: the whole token is worth about $167.0M.</div><div><span class="flag green">GREEN</span>Calm week: price moved within 15.2% between its low and high.</div><div><span class="flag green">GREEN</span>Tight gap between buy and sell prices: up to 0.09%.</div><div><span class="flag green">GREEN</span>Prices are fresh — traded within the last day.</div></div><p class="muted">Snapshot — labeled sample data (BONK, 2026-12-12), not a live fetch · Address: <span style="font-family:ui-monospace,monospace;word-break:break-all">DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263</span><br>Data by CoinGecko.</p></div>
+
+  <div class="note">
+    <strong>What this check does NOT cover:</strong> who can mint more tokens, whether trading can be
+    frozen, or how concentrated the holders are. The public CoinGecko endpoints do not expose that —
+    so this app never claims to check it. This is a description of market data, not financial advice.
+  </div>
+
+  <p class="attr">Data by CoinGecko · LongTail Check · read-only, no wallet, no trading</p>
+</div>
+
+<script>
+"use strict";
+// --- Verdict rules (same thresholds as src/verdict.mjs; kept in sync by hand) ---
+const RULES = {
+  volumeRatio: { redBelow: 0.005, amberBelow: 0.01, greenAt: 0.05 },
+  mcap: { redBelow: 1_000_000, amberBelow: 10_000_000, strongAt: 100_000_000 },
+  swing7d: { amberAbove: 0.5, redAbove: 1.0 },
+  spread: { amberAbove: 0.5, redAbove: 2.0 },
+  staleHours: 24,
+};
+const API = "https://api.coingecko.com/api/v3";
+
+// Labeled sample (BONK-shaped, 2026-12-12) for the offline "Sample" button.
+const SAMPLE = {"address":"DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263","name":"Bonk","symbol":"BONK","priceUsd":0.0000019,"marketCapUsd":167000000,"volume24hUsd":10900000,"priceChange24hPct":2.86,"tickers":[{"market":"Binance","volumeUsd":4200000,"spreadPct":0.04,"isStale":false,"lastTradedAt":"2026-12-12T16:00:00.000Z"},{"market":"Coinbase Exchange","volumeUsd":2100000,"spreadPct":0.06,"isStale":false,"lastTradedAt":"2026-12-12T15:58:00.000Z"},{"market":"OKX","volumeUsd":1800000,"spreadPct":0.09,"isStale":false,"lastTradedAt":"2026-12-12T15:55:00.000Z"}],"prices7d":[0.00000165,0.00000172,0.00000168,0.00000181,0.00000177,0.00000188,0.0000019,0.00000185]};
+
+function usd(n) {
+  if (n == null || !isFinite(n)) return "unknown";
+  if (n >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
+  if (n >= 1e6) return "$" + (n / 1e6).toFixed(1) + "M";
+  if (n >= 1e3) return "$" + (n / 1e3).toFixed(1) + "K";
+  return "$" + n.toFixed(2);
+}
+function price(n) {
+  if (n == null || !isFinite(n)) return "unknown";
+  if (n >= 1) return "$" + n.toFixed(2);
+  if (n >= 0.01) return "$" + n.toFixed(4);
+  return "$" + n.toPrecision(2);
+}
+function pct(r) { return (r == null || !isFinite(r)) ? "unknown" : (r * 100).toFixed(1) + "%"; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function topTickers(t, n) {
+  return (t.tickers || []).filter(x => x && isFinite(x.volumeUsd))
+    .sort((a, b) => b.volumeUsd - a.volumeUsd).slice(0, n);
+}
+
+function assess(t) {
+  const flags = [], lines = [], facts = {};
+  const mcap = t.marketCapUsd, vol = t.volume24hUsd;
+  const ratio = (mcap && mcap > 0 && isFinite(vol)) ? vol / mcap : null;
+  const ps = (t.prices7d || []).filter(isFinite);
+  const low = ps.length ? Math.min(...ps) : null, high = ps.length ? Math.max(...ps) : null;
+  const swing = (low && low > 0 && high) ? (high - low) / low : null;
+  const top3 = topTickers(t, 3);
+  const spread = top3.reduce((m, x) => (isFinite(x.spreadPct) && (m == null || x.spreadPct > m)) ? x.spreadPct : m, null);
+  const staleFlag = top3.some(x => x.isStale === true);
+  const newest = top3.reduce((m, x) => { const d = x.lastTradedAt ? Date.parse(x.lastTradedAt) : NaN; return (isFinite(d) && (m == null || d > m)) ? d : m; }, null);
+  const staleHours = newest == null ? null : (Date.now() - newest) / 3600000;
+
+  facts.priceUsd = t.priceUsd ?? null; facts.marketCapUsd = mcap ?? null;
+  facts.volume24hUsd = vol ?? null; facts.volumeRatio = ratio;
+  facts.change24hPct = t.priceChange24hPct ?? null; facts.swing7d = swing;
+  facts.low7d = low; facts.high7d = high; facts.maxSpreadPct = spread;
+  facts.topVenues = top3.map(x => ({ market: x.market, volumeUsd: x.volumeUsd, isStale: !!x.isStale }));
+
+  if (ratio == null) { flags.push({l:"amber",t:"We could not see how much of it traded today."}); lines.push("Trading activity is unknown — treat that as a warning sign on its own."); }
+  else if (ratio < RULES.volumeRatio.redBelow) { flags.push({l:"red",t:"Very little trading: only " + pct(ratio) + " of all of it changed hands in the last day."}); lines.push("Only " + pct(ratio) + " of the whole supply changed hands in the last 24 hours. That is very thin trading — it can be hard to sell without moving the price."); }
+  else if (ratio < RULES.volumeRatio.amberBelow) { flags.push({l:"amber",t:"Quiet trading: " + pct(ratio) + " of it changed hands in the last day."}); lines.push(pct(ratio) + " of the whole supply changed hands in the last 24 hours. That is quiet — selling a larger amount could be slow or costly."); }
+  else if (ratio >= RULES.volumeRatio.greenAt) { flags.push({l:"green",t:"Active trading: " + pct(ratio) + " of it changed hands in the last day."}); lines.push(pct(ratio) + " of the whole supply changed hands in the last 24 hours. People are actively buying and selling it."); }
+  else { flags.push({l:"green",t:"Some trading: " + pct(ratio) + " of it changed hands in the last day."}); lines.push(pct(ratio) + " of the whole supply changed hands in the last 24 hours — a normal amount of activity."); }
+
+  if (mcap == null || !isFinite(mcap)) { flags.push({l:"amber",t:"Market size is unknown."}); lines.push("We could not see how big this token is. Unknown size means unknown risk."); }
+  else if (mcap < RULES.mcap.redBelow) { flags.push({l:"red",t:"Tiny: the whole token is worth about " + usd(mcap) + "."}); lines.push("The whole token is worth about " + usd(mcap) + ". Very small tokens can lose most of their value fast, and a single big seller can crash the price."); }
+  else if (mcap < RULES.mcap.amberBelow) { flags.push({l:"amber",t:"Small: the whole token is worth about " + usd(mcap) + "."}); lines.push("The whole token is worth about " + usd(mcap) + ". That is small — prices here can move a lot on little news."); }
+  else if (mcap >= RULES.mcap.strongAt) { flags.push({l:"green",t:"Large: the whole token is worth about " + usd(mcap) + "."}); lines.push("The whole token is worth about " + usd(mcap) + " — a large token, which usually means many holders and steadier trading."); }
+  else { flags.push({l:"green",t:"Mid-sized: the whole token is worth about " + usd(mcap) + "."}); lines.push("The whole token is worth about " + usd(mcap) + " — big enough that it is not a tiny experiment."); }
+
+  if (swing == null) { flags.push({l:"amber",t:"No 7-day price history to judge how jumpy it is."}); lines.push("We could not see the last 7 days of prices, so we cannot tell how jumpy it has been."); }
+  else if (swing > RULES.swing7d.redAbove) { flags.push({l:"red",t:"Wild week: price swung " + pct(swing) + " between its low and high."}); lines.push("In the last 7 days the price swung " + pct(swing) + " from its lowest to its highest point. That is a wild ride — it can double or halve in days."); }
+  else if (swing > RULES.swing7d.amberAbove) { flags.push({l:"amber",t:"Bumpy week: price swung " + pct(swing) + " between its low and high."}); lines.push("In the last 7 days the price swung " + pct(swing) + " from its lowest to its highest point. Expect big ups and downs."); }
+  else { flags.push({l:"green",t:"Calm week: price moved within " + pct(swing) + " between its low and high."}); lines.push("In the last 7 days the price stayed within a " + pct(swing) + " band from low to high. Relatively calm for crypto."); }
+
+  if (spread == null) { flags.push({l:"amber",t:"No spread data from the trading venues."}); lines.push("We could not see the gap between buy and sell prices, so the true cost of trading is unclear."); }
+  else if (spread > RULES.spread.redAbove) { flags.push({l:"red",t:"Wide gap between buy and sell prices: up to " + spread.toFixed(2) + "%."}); lines.push("On the busiest venues the gap between the buy price and the sell price reaches " + spread.toFixed(2) + "%. You lose that much the moment you trade."); }
+  else if (spread > RULES.spread.amberAbove) { flags.push({l:"amber",t:"Noticeable gap between buy and sell prices: up to " + spread.toFixed(2) + "%."}); lines.push("On the busiest venues the gap between the buy price and the sell price reaches " + spread.toFixed(2) + "% — a real cost every time you trade."); }
+  else { flags.push({l:"green",t:"Tight gap between buy and sell prices: up to " + spread.toFixed(2) + "%."}); lines.push("The gap between buy and sell prices is small (up to " + spread.toFixed(2) + "%), so trading it does not cost much extra."); }
+
+  if (staleFlag) { flags.push({l:"amber",t:"At least one top venue reports stale prices."}); lines.push("One of the busiest trading places is showing old prices. The numbers above may lag behind reality."); }
+  else if (staleHours != null && staleHours > RULES.staleHours) { flags.push({l:"amber",t:"Last trade on the top venues was " + Math.round(staleHours) + " hours ago."}); lines.push("The most recent trade we can see is " + Math.round(staleHours) + " hours old. The market may have moved since."); }
+  else if (staleHours != null) { flags.push({l:"green",t:"Prices are fresh — traded within the last day."}); lines.push("The numbers come from trades in the last day, so they are fresh."); }
+
+  const reds = flags.filter(f => f.l === "red").length;
+  const ambers = flags.filter(f => f.l === "amber").length;
+  const hasPrice = isFinite(t.priceUsd) && isFinite(mcap);
+  let verdict, level, summary;
+  if (!hasPrice && facts.topVenues.length === 0) { verdict = "Not enough data to judge"; level = "unknown"; summary = "We do not have enough market data to judge this token. Do not buy what you cannot check."; }
+  else if (reds >= 2 || (mcap != null && mcap < RULES.mcap.redBelow) || (ratio != null && ratio < RULES.volumeRatio.redBelow)) { verdict = "Walk away"; level = "red"; summary = "Several warning signs stack up. For someone new to crypto, the safest move is to skip this one."; }
+  else if (reds === 1 || ambers >= 2) { verdict = "Proceed with caution"; level = "amber"; summary = "There are real reasons to slow down. If you go ahead, start small, and only with money you can afford to lose."; }
+  else { verdict = "Safe to look closer"; level = "green"; summary = "Nothing here screams danger. It still pays to read more before putting any money in — this check only looks at market data."; }
+  return { verdict, level, summary, flags, lines, facts };
+}
+
+function render(t, r, modeLabel) {
+  const dot = r.level === "green" ? "🟢" : r.level === "amber" ? "🟡" : r.level === "red" ? "🔴" : "⚪";
+  const f = r.facts;
+  const rows = [
+    ["Price", price(f.priceUsd) + (f.change24hPct != null ? "  (" + (f.change24hPct >= 0 ? "+" : "") + f.change24hPct.toFixed(2) + "% in 24h)" : "")],
+    ["Market cap — the whole token is worth", usd(f.marketCapUsd)],
+    ["Traded in the last 24h", usd(f.volume24hUsd)],
+    ["How much of it changed hands today", pct(f.volumeRatio) + " of the whole supply"],
+    ["7-day range", (f.low7d != null ? price(f.low7d) + " – " + price(f.high7d) + " (a " + pct(f.swing7d) + " swing)" : "unknown")],
+    ["Gap between buy and sell prices", f.maxSpreadPct != null ? "up to " + f.maxSpreadPct.toFixed(2) + "%" : "unknown"],
+  ];
+  const venues = f.topVenues.length
+    ? "<h3 style='margin:18px 0 6px'>Biggest trading venues</h3><table>" + f.topVenues.map(v =>
+        "<tr><td>" + esc(v.market) + "</td><td>" + usd(v.volumeUsd) + " traded" + (v.isStale ? " · stale" : "") + "</td></tr>").join("") + "</table>"
+    : "";
+  const flagsHtml = r.flags.map(fl => "<div><span class='flag " + fl.l + "'>" + fl.l.toUpperCase() + "</span>" + esc(fl.t) + "</div>").join("");
+  document.getElementById("out").innerHTML =
+    '<div class="verdict ' + r.level + '">' +
+      '<div class="dot">' + dot + '</div>' +
+      '<div class="token">' + esc(t.name) + ' (' + esc(t.symbol) + ')</div>' +
+      '<h2>' + esc(r.verdict) + '</h2>' +
+      '<p style="margin:0">' + esc(r.summary) + '</p>' +
+      '<ul>' + r.lines.map(l => "<li>" + esc(l) + "</li>").join("") + "</ul>" +
+    '</div>' +
+    '<div class="card"><table>' + rows.map(row => "<tr><td>" + esc(row[0]) + "</td><td>" + esc(row[1]) + "</td></tr>").join("") + "</table>" + venues + "</div>" +
+    '<div class="card"><h3 style="margin:0 0 10px">Why this verdict?</h3>' + flagsHtml + "</div>" +
+    '<p class="muted">' + esc(modeLabel) + ' · Address: <span style="font-family:ui-monospace,monospace;word-break:break-all">' + esc(t.address || "n/a") + '</span><br>Data by CoinGecko.</p>';
+  document.getElementById("out").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function showError(msg) {
+  document.getElementById("out").innerHTML = '<div class="error">' + esc(msg) + "</div>";
+}
+
+async function checkLive(addr) {
+  const [cRes, hRes] = await Promise.all([
+    fetch(API + "/coins/solana/contract/" + encodeURIComponent(addr)),
+    fetch(API + "/coins/solana/contract/" + encodeURIComponent(addr) + "/market_chart?vs_currency=usd&days=7"),
+  ]);
+  if (cRes.status === 404 || hRes.status === 404) throw new Error("NOT_FOUND");
+  if (cRes.status === 429 || hRes.status === 429) throw new Error("RATE_LIMITED");
+  if (!cRes.ok || !hRes.ok) throw new Error("HTTP_" + cRes.status);
+  const contract = await cRes.json(), chart = await hRes.json();
+  const md = contract.market_data || {};
+  return {
+    address: contract.contract_address || addr,
+    name: contract.name || "Unknown token",
+    symbol: (contract.symbol || "?").toUpperCase(),
+    priceUsd: md.current_price ? md.current_price.usd : null,
+    marketCapUsd: md.market_cap ? md.market_cap.usd : null,
+    volume24hUsd: md.total_volume ? md.total_volume.usd : null,
+    priceChange24hPct: md.price_change_percentage_24h ?? null,
+    tickers: (contract.tickers || []).map(x => ({
+      market: (x.market && x.market.name) || "Unknown venue",
+      volumeUsd: (x.converted_volume && x.converted_volume.usd) ?? null,
+      spreadPct: typeof x.bid_ask_spread_percentage === "number" ? x.bid_ask_spread_percentage : null,
+      isStale: x.is_stale === true,
+      lastTradedAt: x.last_traded_at || null,
+    })),
+    prices7d: Array.isArray(chart.prices) ? chart.prices.map(p => p[1]).filter(isFinite) : [],
+  };
+}
+
+const goBtn = document.getElementById("go");
+async function run(addr) {
+  const clean = (addr || "").trim();
+  if (!clean) { showError("Paste a token address first — the long string, not the ticker (for example BONK's address)."); return; }
+  goBtn.disabled = true;
+  goBtn.innerHTML = '<span class="spin"></span>Checking…';
+  document.getElementById("out").innerHTML = "";
+  try {
+    const token = await checkLive(clean);
+    render(token, assess(token), "Live check · CoinGecko public API");
+  } catch (e) {
+    if (e.message === "NOT_FOUND") showError("CoinGecko does not know this address. Double-check the contract address — tickers are not unique, and a single wrong character breaks it. Try one of the examples above.");
+    else if (e.message === "RATE_LIMITED") showError("CoinGecko asked us to slow down (rate limit). Wait about a minute, then tap Check again.");
+    else showError("Something went wrong reaching CoinGecko (" + e.message + "). Check your connection and try again in a bit.");
+  } finally {
+    goBtn.disabled = false;
+    goBtn.textContent = "Check this token";
+  }
+}
+
+goBtn.addEventListener("click", () => run(document.getElementById("addr").value));
+document.getElementById("addr").addEventListener("keydown", e => { if (e.key === "Enter") run(e.target.value); });
+document.querySelectorAll(".examples button[data-addr]").forEach(b =>
+  b.addEventListener("click", () => { document.getElementById("addr").value = b.dataset.addr; run(b.dataset.addr); }));
+document.getElementById("sampleBtn").addEventListener("click", () => {
+  const token = JSON.parse(JSON.stringify(SAMPLE));
+  render(token, assess(token), "Snapshot — labeled sample data (BONK, 2026-12-12), not a live fetch");
+});
+// ?sample=1 renders the sample automatically (used for screenshots).
+if (new URLSearchParams(location.search).get("sample") === "1") {
+  document.getElementById("addr").value = SAMPLE.address;
+  const token = JSON.parse(JSON.stringify(SAMPLE));
+  render(token, assess(token), "Snapshot — labeled sample data (BONK, 2026-12-12), not a live fetch");
+}
+</script>
+
+
+</body></html>

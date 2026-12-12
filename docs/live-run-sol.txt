@@ -1,0 +1,29 @@
+LongTail Check — Wrapped SOL (WSOL)  [live (CoinGecko public API)]
+Address: So11111111111111111111111111111111111111112
+
+🟢  VERDICT: Safe to look closer
+    Nothing here screams danger. It still pays to read more before putting any money in — this check only looks at market data.
+
+In plain language:
+  • 21.2% of the whole supply changed hands in the last 24 hours. People are actively buying and selling it.
+  • The whole token is worth about $812.7M — a large token, which usually means many holders and steadier trading.
+  • In the last 7 days the price stayed within a 12.2% band from low to high. Relatively calm for crypto.
+  • On the busiest venues the gap between the buy price and the sell price reaches 0.61% — a real cost every time you trade.
+  • The numbers come from trades in the last day, so they are fresh.
+
+The numbers:
+  Price: $57.88  (+1.91% in 24h)
+  Market cap (the whole token is worth): $812.7M
+  Traded in the last 24h: $171.9M
+  How much of it changed hands today: 21.2% of the whole supply
+  7-day range: $56.03 – $62.87 (a 12.2% swing)
+  Gap between buy and sell prices (top venues): up to 0.61%
+  Biggest trading venues:
+    – Orca: $45.8M traded
+    – Humidifi: $11.4M traded
+    – Raydium (CLMM): $7.9M traded
+
+What this check does NOT cover: who can mint more tokens, whether trading can be frozen,
+or how concentrated the holders are — the public CoinGecko endpoints do not expose that.
+This is a market-data description, not financial advice.
+Data by CoinGecko.

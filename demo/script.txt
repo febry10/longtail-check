@@ -1,0 +1,30 @@
+LongTail Check — demo voiceover script (60–75 seconds, English)
+Read at a calm, friendly pace, like explaining to a friend. Total: ~70s.
+
+[0–8s — HOOK]
+You saw a token on X. The chart looks exciting. But before you swap a single
+dollar — would you know if it was a trap? Most people wouldn't. That's why
+we built LongTail Check.
+
+[8–20s — THE ACTION]
+You paste the token's address — not the ticker, the real address — and tap
+Check. Here's BONK. In one second, you get your answer in plain English:
+"Safe to look closer."
+
+[20–45s — THE THREE NUMBERS]
+No jargon, just three things anyone can understand. First, how much of it
+changed hands today — almost seven percent of the whole supply, so people
+are actively buying and selling. Second, how big it is — about a hundred and
+sixty-seven million dollars, not a tiny experiment. And third, how jumpy it
+has been — the price stayed inside an eighteen percent band this week. Calm,
+for crypto.
+
+[45–58s — WHAT IT DOESN'T PRETEND]
+And when something IS wrong, it says so plainly — "Proceed with caution" or
+"Walk away" — and tells you why. It also tells you what it can't see: it
+doesn't check who can mint more tokens, because the public data doesn't show
+that. No false promises.
+
+[58–70s — CLOSE]
+No wallet. No sign-up. No jargon. Just a straight answer before you swap.
+LongTail Check. Data by CoinGecko.

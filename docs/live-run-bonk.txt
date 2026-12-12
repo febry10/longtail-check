@@ -1,0 +1,29 @@
+LongTail Check — Bonk (BONK)  [live (CoinGecko public API)]
+Address: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+
+🟢  VERDICT: Safe to look closer
+    Nothing here screams danger. It still pays to read more before putting any money in — this check only looks at market data.
+
+In plain language:
+  • 5.5% of the whole supply changed hands in the last 24 hours. People are actively buying and selling it.
+  • The whole token is worth about $166.9M — a large token, which usually means many holders and steadier trading.
+  • In the last 7 days the price stayed within a 18.5% band from low to high. Relatively calm for crypto.
+  • On the busiest venues the gap between the buy price and the sell price reaches 1.57% — a real cost every time you trade.
+  • The numbers come from trades in the last day, so they are fresh.
+
+The numbers:
+  Price: $0.0000019  (+2.62% in 24h)
+  Market cap (the whole token is worth): $166.9M
+  Traded in the last 24h: $9.1M
+  How much of it changed hands today: 5.5% of the whole supply
+  7-day range: $0.0000017 – $0.0000020 (a 18.5% swing)
+  Gap between buy and sell prices (top venues): up to 1.57%
+  Biggest trading venues:
+    – BloFin: $2.4M traded
+    – Biconomy.com: $1.4M traded
+    – WEEX: $1.0M traded
+
+What this check does NOT cover: who can mint more tokens, whether trading can be frozen,
+or how concentrated the holders are — the public CoinGecko endpoints do not expose that.
+This is a market-data description, not financial advice.
+Data by CoinGecko.

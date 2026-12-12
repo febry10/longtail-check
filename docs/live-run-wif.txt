@@ -1,0 +1,29 @@
+LongTail Check — dogwifhat (WIF)  [live (CoinGecko public API)]
+Address: EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm
+
+🟢  VERDICT: Safe to look closer
+    Nothing here screams danger. It still pays to read more before putting any money in — this check only looks at market data.
+
+In plain language:
+  • 16.7% of the whole supply changed hands in the last 24 hours. People are actively buying and selling it.
+  • The whole token is worth about $113.4M — a large token, which usually means many holders and steadier trading.
+  • In the last 7 days the price stayed within a 15.4% band from low to high. Relatively calm for crypto.
+  • The gap between buy and sell prices is small (up to 0.26%), so trading it does not cost much extra.
+  • The numbers come from trades in the last day, so they are fresh.
+
+The numbers:
+  Price: $0.1136  (-0.92% in 24h)
+  Market cap (the whole token is worth): $113.4M
+  Traded in the last 24h: $19.0M
+  How much of it changed hands today: 16.7% of the whole supply
+  7-day range: $0.1123 – $0.1296 (a 15.4% swing)
+  Gap between buy and sell prices (top venues): up to 0.26%
+  Biggest trading venues:
+    – CoinUp.io: $338.6M traded
+    – KuCoin: $4.3M traded
+    – BloFin: $2.1M traded
+
+What this check does NOT cover: who can mint more tokens, whether trading can be frozen,
+or how concentrated the holders are — the public CoinGecko endpoints do not expose that.
+This is a market-data description, not financial advice.
+Data by CoinGecko.
