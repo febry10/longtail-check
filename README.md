@@ -80,6 +80,10 @@ Attribution **"Data by CoinGecko"** appears on the app, in every CLI report, and
 - **WIF** (`EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm`): 16.7% of supply changed hands in 24h → **Safe to look closer**. Full output: `docs/live-run-wif.txt`.
 - **SOL** (`So11111111111111111111111111111111111111112`, listed as Wrapped SOL): price $57.88 (+1.91% 24h), market cap $812.7M, 24h volume $171.9M — **21.2% of supply changed hands**, 7d swing 12.2%, spread up to 0.61% → **Safe to look closer**. Full output: `docs/live-run-sol.txt`.
 
+## Demo video
+
+`docs/demo.mp4` (63 seconds, English voiceover) — paste a token address, get a plain-language verdict. YouTube link: https://www.youtube.com/watch?v=PLACEHOLDER (to be added after upload).
+
 ## Screenshots
 
 - `docs/screenshot-verdict.png` — the app showing the BONK verdict. **Snapshot render**: the VM's headless browser cannot reach api.coingecko.com directly (egress goes through an authenticated proxy the browser doesn't use), so the capture renders the labeled sample data via `?sample=1` and the page labels it "Snapshot — labeled sample data, not a live fetch". In a normal browser the same page fetches live and labels itself "Live check".
