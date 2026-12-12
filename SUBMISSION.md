@@ -27,7 +27,7 @@ Tokens are looked up by their Solana contract (mint) address — the app never a
 **Team members' X handles:**
 @NarutoU53719515
 
-**Tweet Link:** (fill after posting the demo/announcement on X)
+**Tweet Link:** https://x.com/NarutoU53719515/status/2131803092366807451 (posted 2026-12-13 00:2x WIB by Luxyva from @NarutoU53719515; filled into submission via Edit Submission, verified, toast 'Submission updated successfully')
 
 **Anything Else:**
 Live runs verified 2026-12-12: BONK — price $0.0000019 (+2.62% 24h), $166.9M mcap, $9.1M vol24, 5.5% of supply changed hands, 7d swing 18.5%, top-venue spread up to 1.57% → Safe to look closer. WIF — 16.7% of supply changed hands → Safe to look closer. SOL (Wrapped SOL) — $57.88 (+1.91% 24h), $812.7M mcap, $171.9M vol24, 21.2% changed hands, 7d swing 12.2% → Safe to look closer. Tests 9/9 passing, zero dependencies, Node >= 18, fixture mode included. Honest limitation, stated in the app and README: mint/freeze authority and holder concentration are NOT covered — the public CoinGecko endpoints do not expose them, and the app never claims to check them. Descriptive only, not financial advice.
@@ -39,4 +39,4 @@ Live runs verified 2026-12-12: BONK — price $0.0000019 (+2.62% 24h), $166.9M m
 - [x] Demo voiceover script (demo/script.txt, ~70s)
 - [x] Public GitHub repo https://github.com/febry10/longtail-check created and pushed
 - [x] TTS + 63s video built, uploaded to YouTube Unlisted https://www.youtube.com/watch?v=IxJ8epWunJE
-- [x] SUBMITTED 2026-12-13 00:11 WIB via user's Chrome (logged in, no login prompt): 'Submission Received!' + toast 'Submission created successfully', button changed to 'Edit Submission', count 375 -> 376; values verified in Edit form. No confirmation number shown. Tweet Link left empty.
+- [x] SUBMITTED 2026-12-13 00:11 WIB via user's Chrome (logged in, no login prompt): 'Submission Received!' + toast 'Submission created successfully', button changed to 'Edit Submission', count 375 -> 376; values verified in Edit form. No confirmation number shown. Tweet Link now filled: https://x.com/NarutoU53719515/status/2131803092366807451.
