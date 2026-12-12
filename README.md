@@ -82,7 +82,7 @@ Attribution **"Data by CoinGecko"** appears on the app, in every CLI report, and
 
 ## Demo video
 
-`docs/demo.mp4` (63 seconds, English voiceover) — paste a token address, get a plain-language verdict. YouTube link: https://www.youtube.com/watch?v=PLACEHOLDER (to be added after upload).
+`docs/demo.mp4` (63 seconds, English voiceover) — paste a token address, get a plain-language verdict. YouTube link: https://www.youtube.com/watch?v=IxJ8epWunJE (Unlisted, 63s, channel @FebriYudila3366).
 
 ## Screenshots
 
