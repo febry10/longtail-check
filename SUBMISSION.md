@@ -37,6 +37,6 @@ Live runs verified 2026-12-12: BONK — price $0.0000019 (+2.62% 24h), $166.9M m
 - [x] Live runs verified: BONK, WIF, SOL (docs/live-run-*.txt)
 - [x] Screenshots: verdict (snapshot render, labeled), start state, CLI
 - [x] Demo voiceover script (demo/script.txt, ~70s)
-- [ ] Create public GitHub repo `febry10/longtail-check`, push, paste URL above
-- [ ] TTS + video from demo/script.txt (main agent), upload to YouTube (Unlisted), paste link above
-- [ ] Submit on Superteam before 2026-12-15 23:59 UTC (user's Chrome, already logged in — same as Analytics track)
+- [x] Public GitHub repo https://github.com/febry10/longtail-check created and pushed
+- [x] TTS + 63s video built, uploaded to YouTube Unlisted https://www.youtube.com/watch?v=IxJ8epWunJE
+- [x] SUBMITTED 2026-12-13 00:11 WIB via user's Chrome (logged in, no login prompt): 'Submission Received!' + toast 'Submission created successfully', button changed to 'Edit Submission', count 375 -> 376; values verified in Edit form. No confirmation number shown. Tweet Link left empty.
